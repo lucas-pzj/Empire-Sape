@@ -100,20 +100,19 @@ function baseState(o) {
     y: START_YEAR, m: 0, t: 0, age: 20, cash: 400, debt: null, fans: 140, hype: 3, resp: 8, happy: 64, stress: 16, health: 88, louche: 0, sk: {style: 18, vente: 18, gestion: 14, reseau: 8}, wk: 4, used: {},
     job: null, shops: [], lots: [], ord: [], sol: 0, fp: 0, pol: 0, sup: {}, acc: {}, brand: null, web: 1, tr: null, crew: [], pros: [], out: [], riv: null, plot: null, rch: [],
     links: {}, deal: {}, spons: [], sms: [], feed: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, last: null, hist: {cash: [], fans: [], ca: []}, goal: {}, news: null, trd: null,
-    fam: {mum: {rel: 70}, bro: {n: '', g: 'h', age: 15, rel: 62}}, love: null, kids: [], house: 0, car: 0, over: false, savedAt: 0, tab: 'home', auto: 0, diff: o.diff == null ? 1 : +o.diff};
+    fam: {mum: {rel: 70}, bro: {n: '', g: 'h', age: 15, rel: 62}}, love: null, kids: [], house: 0, car: 0, over: false, savedAt: 0, tab: 'home', auto: 0, indep: 1, diff: o.diff == null ? 1 : +o.diff};
   S.fam.bro.g = chance(0.5) ? 'h' : 'f'; S.fam.bro.n = pick(S.fam.bro.g === 'h' ? NAMS.h : NAMS.f); newTrend(); return S;
 }
 function newGame(o) {
   baseState(o); const c = CITIES[S.city].n;
-  if (o.start === 'v') { S.age = 20; S.cash = 640; S.sk.vente = 26; S.job = {b: o.ens || 'zara', g: 0, perf: 42, t0: 0, w: 0}; S.pros = [mkProspect({lvl: 0, star: 1})]; logm('Un badge avec ton prénom, mal orthographié. Bienvenue chez ' + ENS[S.job.b].n + ', ' + aV(S.city) + '.'); }
+  if (o.start === 'v') { S.age = 20; S.cash = 640; S.sk.vente = 26; S.indep = 0; S.web = 0; S.guide = 0; S.job = mkJob(o.ens || 'zara', 0); logm('Un badge avec ton prénom, mal orthographié. Bienvenue chez ' + ENS[S.job.b].n + ', ' + aV(S.city) + '.'); }
   else if (o.start === 'c') { S.age = 21; S.cash = 520; S.sk.style = 38; S.fans = 320; S.brand = mkBrand(o.nm || 'Sapé', o.lg || 'eclair'); S.pros = [mkProspect({lvl: 0, star: 1})]; S.lots.push(mkLot({p: 'tee', cut: 2, fa: 'cot', c1: 'blanc', c2: 'noir', mo: 'uni', st: 'basic'}, 10, 5, 58, 'gros')); logm('Une machine à coudre d’occasion, trois mètres de tissu, et une chambre qui sent le fer chaud. ' + S.brand.n + ' est né ' + aV(S.city) + '.'); }
   else if (o.start === 'h') {
     S.age = 28; S.cash = 3400; S.resp = 22; S.sk.gestion = 24; S.shops.push(mkShop(1, S.city, {vit: 16, prop: 34, st: 'basic', t0: -1})); mkDebt(14200, 0.042, 60, 'la banque de ta mère'); S.crew.push(crewize(mkStar('mado'), {rel: 60, role: 'vente', at: S.shops[0].id, pay: 1240})); S.flags.s_mado = 1;
     S.lots = [mkLot({p: 'pull', cut: 1, fa: 'laine', c1: 'bordeaux', c2: 'ecru', mo: 'raye', st: 'basic'}, 34, 14, 60, 'gros', -7), mkLot({p: 'chemise', cut: 1, fa: 'cot', c1: 'ciel', c2: 'blanc', mo: 'carreaux', st: 'basic'}, 41, 11, 56, 'gros', -9), mkLot({p: 'jean', cut: 1, fa: 'denim', c1: 'delave', c2: 'blanc', mo: 'uni', st: 'basic'}, 26, 17, 62, 'gros', -5), mkLot({p: 'manteau', cut: 1, fa: 'laine', c1: 'camel', c2: 'noir', mo: 'uni', st: 'chic'}, 12, 48, 70, 'gros', -3), mkLot({p: 'jupe', cut: 1, fa: 'velours', c1: 'kaki', c2: 'noir', mo: 'uni', st: 'vint'}, 23, 10, 58, 'gros', -14)];
     logm('Ta mère t’a donné les clés, un cahier de comptes et un conseil : « Ne regarde pas la page 12. » Tu as regardé la page 12.');
   } else { S.age = 23; S.cash = 780; S.sk.vente = 34; S.sk.style = 26; S.shops.push(mkShop(0, S.city, {vit: 34, prop: 50, st: 'vint'})); S.pros = [mkProspect({lvl: 0, star: 1})]; for (let i = 0; i < 4; i++) S.lots.push(frip1(ri(7, 13))); logm('Une camionnette sans radio, deux tréteaux, un miroir qui penche. Le marché ' + aV(S.city) + ' ouvre à six heures.'); }
-  for (const k of ['v', 'c'].includes(o.start) ? ['tee', 'hoodie'] : []) if (o.start === 'v') S.lots.push(mkLot(rndG(k, 'street'), 6, PC[k].k, 52, 'gros'));
-  S.wk = S.job ? 2 : 4; S.cashStart = S.cash; supMonth(true); S.news = {d: dateStr(), t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); S.hist.fans.push(S.fans); firstSms(); feedStart(); return S;
+  S.wk = 4; S.cashStart = S.cash; supMonth(true); S.news = {d: dateStr(), t: pick(NEWS0)}; S.hist.cash.push(Math.round(S.cash)); S.hist.fans.push(S.fans); firstSms(); feedStart(); return S;
 }
 
 // ---------- Trois niveaux, à changer quand on veut ----------
@@ -131,6 +130,7 @@ function ensure(o) {
   const d = {sup: {}, acc: {}, links: {}, deal: {}, goal: {}, sms: [], feed: [], log: [], ach: {}, flags: {}, seen: {}, stat: {}, mon: {}, used: {}, hist: {cash: [], fans: [], ca: []}, crew: [], pros: [], out: [], ord: [], rch: [], kids: [], spons: []};
   for (const k in d) { if (o[k] == null) o[k] = d[k]; else if (typeof d[k] === 'object' && !Array.isArray(d[k])) o[k] = Object.assign({}, d[k], o[k]); }
   if (o.wk == null) o.wk = 4; if (o.diff == null) o.diff = 1; if (o.auto == null) o.auto = 0; if (o.louche == null) o.louche = 0; if (o.web == null) o.web = 1; if (o.pol == null) o.pol = 0; if (!o.nm) o.nm = 'Sapé'; if (!o.gid) o.gid = 'p' + hsh(o.name + o.sur + o.start);
+  if (o.indep == null) { o.indep = o.start === 'v' && o.job && !o.shops.length && !o.brand && !o.crew.length && !o.rch.length && !o.debt && o.web < 2 ? 0 : 1; if (o.start === 'v') o.goal.i = Math.max(0, (o.goal.i || 0) - 2); if (!o.indep) { o.web = 0; if (o.guide == null) { o.guide = 0; o.gt0 = o.t; delete (o.seen || {}).car; delete (o.seen || {}).mag; } if (o.tab !== 'moi') o.tab = 'home'; if (o.wk && !Object.keys(o.used).length) o.wk = 4; } }
   if (!o.tr) { const s = S; S = o; newTrend(); S = s; } return o;
 }
 

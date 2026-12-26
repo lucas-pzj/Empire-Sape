@@ -1,7 +1,7 @@
 # 🧥 Empire Sape
 
 Jeu de gestion et de simulation de vie, au tour par tour (un tour = un mois). Sixième de la série après Empire Bancaire, Empire Fast-Food, Empire Clandestin, Empire Platine et Empire MMA.
-Pars d'un cintre et d'une idée, et va jusqu'au flagship sur la plus belle avenue. Quatre départs (vendeur en grande enseigne, créateur dans sa chambre, héritier de la boutique, revendeur de fripes) et une bande avec son caractère, sa mémoire et ses rancunes.
+Pars d'un cintre et d'une idée, et va jusqu'au flagship sur la plus belle avenue. Quatre départs (vendeur en grande enseigne, avec une vraie carrière jusqu'à PDG, créateur dans sa chambre, héritier de la boutique, revendeur de fripes) et une bande avec son caractère, sa mémoire et ses rancunes.
 
 **À jouer en direct** : le rush des soldes, la négo avec un fournisseur, le voleur à l'étalage et le défilé de ta collection.
 
