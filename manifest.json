@@ -1,0 +1,1 @@
+{"name": "Empire Sape", "short_name": "Empire Sape", "start_url": "./", "display": "standalone", "background_color": "#c2185b", "theme_color": "#c2185b", "lang": "fr", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
