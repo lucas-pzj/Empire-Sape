@@ -6,7 +6,7 @@
 .em{font-style:normal;font-size:23px;line-height:1.15;flex:none;display:block}
 .chr{display:block;font:italic 800 28px/1.02 'Barlow Condensed',Barlow,sans-serif}
 h1,h2,h3,.nm{font-family:'Barlow Condensed',Barlow,sans-serif;font-style:italic;font-weight:800}
-.face{border-radius:29%;flex:none;display:block}.gp{display:block;width:100%;height:auto;border-radius:12px}
+[hidden]{display:none!important}.fin.dp .fxs[hidden]{display:block!important;visibility:hidden}.face{border-radius:29%;flex:none;display:block}.gp{display:block;width:100%;height:auto;border-radius:12px}
 
 /* ---------- En-tête ---------- */
 header.top{position:relative;color:#fff;background:var(--pl);padding:calc(12px + env(safe-area-inset-top,0px)) 0 13px}
@@ -127,7 +127,7 @@ body.lock #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}html.
 .nw1{padding-left:17px;position:relative;font-size:15.5px;line-height:1.42}.nw1::before{content:"";position:absolute;left:1px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--hd)}
 .gfoot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:560px;margin:0 auto;padding:11px 16px max(15px,env(safe-area-inset-bottom))}.gfoot.col{flex-direction:column;align-items:stretch}.gfoot.col .next{min-height:54px;font-size:22px}
 .cfs{position:absolute;inset:0;overflow:hidden;pointer-events:none}.cfs i{position:absolute;top:-24px;width:9px;height:15px;border-radius:1px;animation:fall var(--t) linear var(--d) infinite}@keyframes fall{from{transform:translateY(-20px) rotate(var(--r))}to{transform:translateY(106vh) rotate(calc(var(--r) + 660deg))}}
-.dpp{position:relative;width:min(58vw,240px);margin:6px auto}.dpp .gp{background:#fff;border-radius:26px;padding:10px}.dpx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);background:#e2323f;color:#fff;font:900 clamp(24px,7.6vw,34px)/1 Unbounded,sans-serif;padding:9px 16px 11px;border-radius:10px;animation:stp .25s cubic-bezier(.2,1.6,.5,1)}.dpx[hidden]{display:none}@keyframes stp{from{transform:translate(-50%,-50%) rotate(4deg) scale(2.2);opacity:0}}
+.dpp{position:relative;width:min(58vw,240px);margin:6px auto}.dpp .gp{background:#f4e6ec;border-radius:26px;padding:10px}.dpx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);background:#e2323f;color:#fff;font:900 clamp(24px,7.6vw,34px)/1 Unbounded,sans-serif;padding:9px 16px 11px;border-radius:10px;animation:stp .25s cubic-bezier(.2,1.6,.5,1)}.dpx[hidden]{display:none}@keyframes stp{from{transform:translate(-50%,-50%) rotate(4deg) scale(2.2);opacity:0}}
 .cnt b{display:block;font:italic 800 clamp(46px,16vw,72px)/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}.cnt span{font-size:15px;color:#ffdce8}.f-drop .fxs{background:rgba(255,255,255,.14);color:#fff}
 
 /* ---------- En direct ---------- */
@@ -170,6 +170,7 @@ body.lock #toast{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}html.
 /* ---------- Ce qui bouge dans les dessins ---------- */
 .eye,.bead,.bob,.hop{transform-box:fill-box}.face .eye,.ptr .eye,.scn .eye{transform-origin:center;animation:eye 5s infinite}@keyframes eye{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
 .scn .bob{animation:bob 1.9s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-2.6px)}}.scn .hop{animation:hop 1.4s ease-in-out infinite}@keyframes hop{0%,60%,100%{transform:none}30%{transform:translateY(-6px)}}
+@media (min-width:560px){.hero{background:linear-gradient(var(--pl) 83.6%,#dfb0c3 83.6% 85%,#f8dfe8 85%)}.hero .scn{width:auto;aspect-ratio:400/420}.hero h1.chr{font-size:clamp(38px,8.4vh,64px)}}
 @media (min-width:700px){.agrid,.dess,.ofs{grid-template-columns:repeat(4,minmax(0,1fr))}.keys:not(.k2){grid-template-columns:repeat(3,minmax(0,1fr))}#modal:not(.full){align-items:center}.atg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:380px){.looks{gap:5px}.cash{font-size:38px}.lotb .gp{width:100px}.mtag{min-width:92px;font-size:16px}}
 @media (max-width:359px){.tabs span{font-size:11.2px}.susp{gap:5px}}
